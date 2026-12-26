@@ -1,6 +1,6 @@
 # Edge Conductance Estimation Using MCMC
 
-MATLAB code to reproduce the simulation experiments from:
+MATLAB simulation code and zero-dependency Lean 4 formalization for:
 
 > **Edge Conductance Estimation Using MCMC**  
 > Ashish Bora, Vivek S. Borkar, Dinesh Garg, Rajesh Sundaresan  
@@ -12,6 +12,35 @@ MATLAB code to reproduce the simulation experiments from:
 - `ErdosRenyi/` — Random-walk MCMC conductance estimation on Erdős–Rényi random graphs (`Main_ErdosRenyi.m`, `VisitProbMCMC.m`, `EstimateG_true_sp.m`, `RandomWalk_sp.m`, `random_graph.m`, `isconnected.m`, `RandomSample.m`, `intersectNew.m`).
 - `SNAP/` — Random-walk MCMC conductance estimation on the preprocessed SNAP `ca-GrQc` collaboration network (`Main_SNAP.m`, `VisitProbMCMC.m`, `RandomWalk_sp.m`, `RandomSample.m`, `intersectNew.m`, `ca-GrQc_Preprocessed.mat`, `G_true__ca-GrQc.mat`).
 - `plotting/` — Scripts to generate the convergence and top-$k$ edge-ranking plots from the paper (`ER_Plotting.m`, `SNAP_Plotting.m`).
+- `lean/` — Zero-dependency Lean 4 (`v4.23.0`) formalization of the paper's theoretical results ([`lean/README.md`](lean/README.md), [`lean/Statements.lean`](lean/Statements.lean)).
+
+## Lean 4 Formalization
+
+The [`lean/`](lean/) directory contains a self-contained, zero-dependency Lean 4 (`leanprover/lean4:v4.23.0`) formalization of the paper's theoretical results (8 library modules, 42 headline theorems, 0 `sorry`s, standard Lean axioms only):
+
+- **Graph & Random Walk Foundations:** Handshaking lemma, stationary distribution $\pi_i = d_i / (2m)$, detailed balance, stationarity, average degree $d_{\text{avg}}$, total variation distance, and conductance identities (Eq. 1).
+- **Algorithm `VisitBeforeReturn`:** Executable specification, exact running-average invariant (Eq. 4), and average/worst-case work and space complexity bounds ($O(d_{\text{avg}} T)$, $O(d_{\max} T)$, $O(m \log T)$).
+- **Concentration & Main Guarantees:** Unconditional proof of Hoeffding's inequality from scratch, Lemma 3 (visit-count concentration from Paulin's Markov-chain McDiarmid bridge, Lemma 2), Lemma 4 ($\widehat{p}_{ij}$ concentration), **Theorem 1** (sample complexity & probabilistic guarantee), and **Corollaries 1–3** (effective-resistance relative error and union bound over all edges), plus a concrete $K_3$ non-vacuity witness.
+
+To verify locally:
+
+```bash
+cd lean
+lake build
+lake env lean Statements.lean
+```
+
+See [`lean/README.md`](lean/README.md) for the full 1-to-1 paper-to-Lean mapping and [`lean/Statements.lean`](lean/Statements.lean) for all headline theorem signatures.
+
+### Short Note on Lemma 4 (pp. 6–7)
+
+Formalizing Appendix A surfaced three minor subtleties in the proof of Lemma 4:
+
+1. **Integer counting step (p. 7):** The proof bounds the number of integers in $[\lceil T(\pi_i - \epsilon)\rceil, \lfloor T(\pi_i + \epsilon)\rfloor]$ by $2\lceil \epsilon T \rceil$, which can be off by 1 when both endpoints are integers (e.g., $T\pi_i = 10, \epsilon T = 2$ gives 5 integers vs. $2\lceil 2\rceil = 4$). Using the exact bound $\lfloor T(\pi_i+\epsilon)\rfloor - \lceil T(\pi_i-\epsilon)\rceil + 1 \le 2\epsilon T + 1 \le 3\epsilon T < 4\epsilon T$ for $\epsilon T \ge 1$ directly recovers the final factor $8\epsilon T$ (and relaxes $T > 1/\epsilon$ to $T \ge 1/\epsilon$).
+2. **Typo in lower bound (p. 6):** "$T(\pi_i - \epsilon) \ge \pi_i/2$" omits the factor $T$; it should read $T(\pi_i - \epsilon) \ge T\pi_i/2$ (which is what p. 7 actually uses).
+3. **First excursion from stationarity (pp. 2, 6):** Because `VisitBeforeReturn` starts at $X_1 \sim \pi$ with $\widetilde{p}_{ij}$ initialized to $0$, the very first recorded indicator $\widetilde{p}_{ij}^1$ before the first visit to $i$ is not identically distributed to $\mathrm{Bernoulli}(p_{ij})$, whereas subsequent excursions $k \ge 2$ are i.i.d. $\mathrm{Bernoulli}(p_{ij})$ by the strong Markov property.
+
+**Impact:** None of these affect the stated results — the final Lemma 4 bound, Theorem 1, and Corollaries 1–3 hold verbatim as stated (and even for $T \ge 1/\epsilon$), as machine-checked in `lean/`.
 
 ## Running the Experiments
 

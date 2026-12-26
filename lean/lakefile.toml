@@ -1,0 +1,6 @@
+name = "edge-conductance-lean"
+version = "0.1.0"
+defaultTargets = ["EdgeConductance"]
+
+[[lean_lib]]
+name = "EdgeConductance"
