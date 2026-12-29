@@ -67,4 +67,24 @@ namespace EdgeConductance.Statements
 #check @EdgeConductance.triangleGraph_numEdgesNat
 #check @EdgeConductance.triangleGraph_regime_inhabited
 
+-- Cross-Area Synthesis: Optimal Transport (Ollivier–Ricci) ↔ Electrical Networks ↔ Topology/UST ↔ MCMC
+#check @EdgeConductance.dirichletEnergy_ge_one_add_half_triangles
+#check @EdgeConductance.effectiveConductance_ge_one_add_half_triangles
+#check @EdgeConductance.effectiveConductance_le_degree_bound
+#check @EdgeConductance.couplingCost_ge_one_sub_triangles_div_dMaxPair
+#check @EdgeConductance.ollivierRicci_le_triangles_div_dMaxPair
+#check @EdgeConductance.dMaxPair_mul_kplus_le_triangles
+#check @EdgeConductance.theoremA_curvature_conductance_sandwich
+#check @EdgeConductance.completeGraph_effectiveConductance
+#check @EdgeConductance.completeGraph_ollivierRicci
+#check @EdgeConductance.theoremB_foster_ollivier_sum
+#check @EdgeConductance.theoremB_betti_curvature_ceiling
+#check @EdgeConductance.theoremB_regular_curvature_ceiling
+#check @EdgeConductance.theoremB_ust_suppression
+#check @EdgeConductance.abs_rmax_le_sub_le
+#check @EdgeConductance.resistance_rel_error_le_div_L
+#check @EdgeConductance.T1_thresh_curvature_scaling
+#check @EdgeConductance.T2_thresh_curvature_scaling
+#check @EdgeConductance.theoremC_curvature_amplified_vbr
+
 end EdgeConductance.Statements

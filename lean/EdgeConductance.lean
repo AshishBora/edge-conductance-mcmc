@@ -6,3 +6,4 @@ import EdgeConductance.Graph
 import EdgeConductance.Algorithm
 import EdgeConductance.Concentration
 import EdgeConductance.Main
+import EdgeConductance.CurvatureBridge

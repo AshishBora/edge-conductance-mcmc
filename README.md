@@ -16,11 +16,12 @@ MATLAB simulation code and zero-dependency Lean 4 formalization for:
 
 ## Lean 4 Formalization
 
-The [`lean/`](lean/) directory contains a self-contained, zero-dependency Lean 4 (`leanprover/lean4:v4.23.0`) formalization of the paper's theoretical results (8 library modules, 42 headline theorems, 0 `sorry`s, standard Lean axioms only):
+The [`lean/`](lean/) directory contains a self-contained, zero-dependency Lean 4 (`leanprover/lean4:v4.23.0`) formalization of the paper's theoretical results and cross-area extensions (9 library modules, 60 headline theorems, 0 `sorry`s, standard Lean axioms only):
 
 - **Graph & Random Walk Foundations:** Handshaking lemma, stationary distribution $`\pi_i = d_i / (2m)`$, detailed balance, stationarity, average degree $`d_{\text{avg}}`$, total variation distance, and conductance identities (Eq. 1).
 - **Algorithm `VisitBeforeReturn`:** Executable specification, exact running-average invariant (Eq. 4), and average/worst-case work and space complexity bounds ($`O(d_{\text{avg}} T)`$, $`O(d_{\max} T)`$, $`O(m \log T)`$).
 - **Concentration & Main Guarantees:** Unconditional proof of Hoeffding's inequality from scratch, Lemma 3 (visit-count concentration from Paulin's Markov-chain McDiarmid bridge, Lemma 2), Lemma 4 ($`\widehat{p}_{ij}`$ concentration), **Theorem 1** (sample complexity & probabilistic guarantee), and **Corollaries 1–3** (effective-resistance relative error and union bound over all edges), plus a concrete $`K_3`$ non-vacuity witness.
+- **Cross-Area Curvature–Conductance–Topology–MCMC Bridge (`CurvatureBridge.lean`):** Unconditional Ollivier–Ricci to Dirichlet effective conductance sandwich $`1 + \frac{D_{ij}}{2}\kappa_+(i,j) \le 1 + \frac{t_{ij}}{2} \le G_{ij} \le 1 + \frac{(d_i-1)(d_j-1)}{d_i+d_j-2}`$ (sharp on every $`K_n`$), Foster–Ollivier Betti-number curvature ceiling $`\min_e (D_e \kappa_+(e)) \le \frac{2\beta_1(G)}{n-1}`$, uniform spanning tree suppression, and quadratic $`L_{ij}^2 = (1 + \frac{D_{ij}}{2}\kappa_+(i,j))^2`$ sample-complexity reduction for curvature-clipped `VisitBeforeReturn`, with concrete $`K_4`$ non-vacuity witnesses.
 
 To verify locally:
 

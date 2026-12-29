@@ -29,6 +29,7 @@ lake env lean Statements.lean
 | `EdgeConductance/Algorithm.lean` | Executable `VisitBeforeReturn`, Eq. (4) running-average invariant, average/worst-case work and space complexity bounds |
 | `EdgeConductance/Concentration.lean` | Lemma 2 (`PaulinMcDiarmid` external bridge), Lemma 3 (Eq. 6), Lemma 4 (Eq. 7, repaired counting) |
 | `EdgeConductance/Main.lean` | Theorem 1, explicit sample-complexity bound, Corollaries 1–3, and concrete `K_3` non-vacuity witness |
+| `EdgeConductance/CurvatureBridge.lean` | Cross-area bridge: Ollivier–Ricci curvature ↔ Dirichlet effective conductance sandwich (Theorem A + `K_n` sharpness), Foster–Ollivier Betti-number ceiling & UST suppression (Theorem B), and curvature-amplified `VisitBeforeReturn` quadratic sample-complexity reduction (Theorem C) + `K_4` non-vacuity witnesses |
 | `Statements.lean` | 1-to-1 paper-to-Lean index of all headline declarations |
 
 ## 1-to-1 Paper-to-Lean Mapping
@@ -52,6 +53,9 @@ lake env lean Statements.lean
 | Sec. II, **Corollary 2** | Union bound over all edges `P(∃ e ∈ E, |G_hat_e - G_e| ≥ ε) ≤ δ` | `corollary2_union_bound_all_edges` | Unconditional |
 | Sec. II, **Corollary 3** | Simultaneous relative resistance bound over all edges | `corollary3_all_edges_resistance_relative_error` | Unconditional |
 | Audit witness | Non-vacuity of graph and parameter regime `0 < ε < d_ij^2/(4m)` | `triangleGraph`, `triangleGraph_regime_inhabited` | Unconditional |
+| Cross-area, **Theorem A** | Optimal-transport to Dirichlet conductance sandwich `1 + (D_ij/2)κ_+ ≤ 1 + t_ij/2 ≤ G_ij ≤ 1 + (d_i-1)(d_j-1)/(d_i+d_j-2)` + `K_n` sharpness | `theoremA_curvature_conductance_sandwich`, `completeGraph_effectiveConductance`, `completeGraph_ollivierRicci` | Unconditional |
+| Cross-area, **Theorem B** | Foster–Ollivier sum, Betti-number ceiling `c ≤ 2(M - (n-1))/(n-1)`, regular ceiling `κ_0 ≤ n/(n-1) - 2/d`, UST inclusion suppression | `theoremB_foster_ollivier_sum`, `theoremB_betti_curvature_ceiling`, `theoremB_regular_curvature_ceiling`, `theoremB_ust_suppression` | Unconditional (given Foster/Kirchhoff identities) |
+| Cross-area, **Theorem C** | Curvature-clipped `VisitBeforeReturn` quadratic `L^2 = (1 + (D_ij/2)κ_+)^2` sample-complexity reduction for relative resistance error | `resistance_rel_error_le_div_L`, `T1_thresh_curvature_scaling`, `T2_thresh_curvature_scaling`, `theoremC_curvature_amplified_vbr` | Proved from Theorem A + Lemma 4 |
 
 ## Mathematical Audit Notes
 
